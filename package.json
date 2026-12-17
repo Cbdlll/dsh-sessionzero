@@ -1,0 +1,54 @@
+{
+  "name": "dsh-sessionzero",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SessionZero — Every Session. Zero Clutter. Delete archived and unarchived DSH conversations with ease.",
+  "author": "Cbdlll",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cbdlll/dsh-sessionzero.git"
+  },
+  "homepage": "https://github.com/Cbdlll/dsh-sessionzero#readme",
+  "bugs": {
+    "url": "https://github.com/Cbdlll/dsh-sessionzero/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "session-delete",
+    "subagent"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/en.json",
+    "locale/zh.json",
+    "docs/images",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "locale",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}
